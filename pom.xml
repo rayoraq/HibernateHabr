@@ -6,23 +6,24 @@
 
     <groupId>ru.habr.hibernate.example</groupId>
     <artifactId>HibernateHabr</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 
     <properties>
-        <maven.compiler.source>26</maven.compiler.source>
-        <maven.compiler.target>26</maven.compiler.target>
+        <!--Из методички-->
+        <maven.compiler.source>25</maven.compiler.source>
+        <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <lombok.version>1.18.40</lombok.version>
         <hibernate.version>7.4.15.Final</hibernate.version>
         <h2.version>2.5.252</h2.version>
-
-        <slf4j.version>2.0.17</slf4j.version>
-        <logback.version>1.5.18</logback.version>
+        <!--Самые последние версии на 02.12-->
+        <slf4j.version>2.0.20</slf4j.version>
+        <logback.version>1.6.8</logback.version>
         <jsoup.version>1.21.2</jsoup.version>
-        <junit.version>5.14.0</junit.version>
-        <mockito.version>5.20.0</mockito.version>
-        <jacoco.version>0.8.14</jacoco.version>
-
+        <junit.version>6.1.3</junit.version>
+        <mockito.version>5.25.0</mockito.version>
+        <jacoco.version>0.8.16</jacoco.version>
+        <!--Поле для параметров запуска-->
         <argLine></argLine>
     </properties>
 
@@ -86,7 +87,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.14.1</version>
                 <configuration>
-                    <release>26</release>
+                    <release>25</release>
                     <annotationProcessorPaths>
                         <path>
                             <groupId>org.projectlombok</groupId>
@@ -102,6 +103,7 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.4</version>
                 <configuration>
+                    <!--Запуск тестов с параметрами, агент сохраняет данные о покрытии в jacoco.exec-->
                     <argLine>@{argLine} -XX:+EnableDynamicAgentLoading</argLine>
                 </configuration>
             </plugin>
@@ -113,10 +115,12 @@
                 <executions>
                     <execution>
                         <goals>
+                            <!--ТУТ подключается агент-->
                             <goal>prepare-agent</goal>
                         </goals>
                     </execution>
                     <execution>
+                        <!--Переводит jacoco.exec в index.html-->
                         <id>report</id>
                         <phase>test</phase>
                         <goals>

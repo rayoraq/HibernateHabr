@@ -3,9 +3,12 @@ package ru.habr.hibernate.example.entity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Getter;
@@ -26,6 +29,11 @@ public class Publication {
 
     @OneToOne(mappedBy = "publication", cascade = CascadeType.ALL, orphanRemoval = true)
     private Info info;
+
+    @ManyToOne(fetch = FetchType.LAZY) //защищает приложение от лишних запросов
+    //при загрузке публикации данные только при publication.getAuthor()
+    @JoinColumn(name = "author_id", nullable = false)
+    private Author author;
 
     @Column(name = "title", length = 255, nullable = false)
     private String title;

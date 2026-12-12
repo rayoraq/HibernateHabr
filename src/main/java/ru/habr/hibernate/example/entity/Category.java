@@ -32,4 +32,16 @@ public class Category {
 
     @Column(length = 128, nullable = false)
     private String title;
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (!(object instanceof Category that)) return false;
+        return id != null && id.equals(that.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Category.class.hashCode();
+    }
 }

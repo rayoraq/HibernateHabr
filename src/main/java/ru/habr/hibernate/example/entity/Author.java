@@ -41,4 +41,26 @@ public class Author {
 
     @Column(name = "followers_count")
     private Integer followersCount;
+
+    public void addPublication(Publication publication) {
+        this.publications.add(publication);
+        publication.setAuthor(this);
+    }
+
+    public void removePublication(Publication publication) {
+        this.publications.remove(publication);
+        publication.setAuthor(null);
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (!(object instanceof Author that)) return false;
+        return id != null && id.equals(that.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Author.class.hashCode();
+    }
 }

@@ -61,4 +61,33 @@ public class Publication {
 
     @Column(name = "preview_text", columnDefinition = "TEXT")
     private String previewText;
+
+    public void setInfo(Info info) {
+        this.info = info;
+        if (info != null) {
+            info.setPublication(this);
+        }
+    }
+
+    public void addCategories(Category category){
+        this.categories.add(category);
+        category.getPublications().add(this);
+    }
+
+    public void removeCategory(Category category){
+        this.categories.remove(category);
+        category.getPublications().remove(this);
+    }
+
+    @Override
+    public boolean equals(Object object){
+        if (this == object) return true;
+        if (!(object instanceof Publication that)) return false;
+        return id!=null && id.equals(that.getId());
+    }
+
+    @Override
+    public int hashCode(){
+        return Publication.class.hashCode();
+    }
 }

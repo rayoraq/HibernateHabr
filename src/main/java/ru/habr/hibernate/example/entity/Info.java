@@ -32,4 +32,16 @@ public class Info {
 
     @Column(name = "full_text_url", length = 512)
     private String fullTextUrl;
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (!(object instanceof Info that)) return false;
+        return id != null && id.equals(that.getId());
+    }
+
+    @Override
+    public int hashCode() {
+        return Info.class.hashCode();
+    }
 }

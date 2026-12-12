@@ -24,6 +24,9 @@
         <property name="hibernate.hbm2ddl.auto">create-drop</property>
 
         <!-- Регистрация классов-сущностей (Entity) -->
-
+        <mapping class="ru.habr.hibernate.example.entity.Publication"/>
+        <mapping class="ru.habr.hibernate.example.entity.Info"/>
+        <mapping class="ru.habr.hibernate.example.entity.Author"/>
+        <mapping class="ru.habr.hibernate.example.entity.Category"/>
     </session-factory>
 </hibernate-configuration>

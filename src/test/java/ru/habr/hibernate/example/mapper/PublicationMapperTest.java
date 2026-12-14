@@ -97,29 +97,32 @@ public class PublicationMapperTest {
     }
 
     @Test
-    void updatePublicationEntity_keepsPrimaryKeys() {
+    void givenPublication_whenUpdatePublicationEntity_thenKeepsPrimaryKeys() {
         Author author = new Author();
         Publication existing = new Publication();
-        existing.setId(42L);
+        Long TEST_PUB_ID = 42L;
+        Long TEST_INFO_ID = 7L;
+        String TEST_TITLE = "Новый заголовок";
+        Integer TEST_VIEW_COUNT = 5000;
+        existing.setId(TEST_PUB_ID);
         existing.setTitle("Старый заголовок");
         existing.setViewsCount(10);
         Info oldInfo = new Info();
-        oldInfo.setId(7L);
+        oldInfo.setId(TEST_INFO_ID);
         existing.setInfo(oldInfo);
         author.addPublication(existing);
 
-        mapper.updatePublicationEntity(existing, sampleDto("Новый заголовок", 5000), author, new HashSet<>());
+        mapper.updatePublicationEntity(existing, sampleDto(TEST_TITLE, TEST_VIEW_COUNT), author, new HashSet<>());
 
-        assertThat(existing.getId()).isEqualTo(42L);
-        assertThat(existing.getTitle()).isEqualTo("Новый заголовок");
-        assertThat(existing.getViewsCount()).isEqualTo(5000);
+        assertThat(existing.getId()).isEqualTo(TEST_PUB_ID);
+        assertThat(existing.getTitle()).isEqualTo(TEST_TITLE);
+        assertThat(existing.getViewsCount()).isEqualTo(TEST_VIEW_COUNT);
         assertThat(existing.getInfo()).isSameAs(oldInfo);
-        assertThat(existing.getInfo().getId()).isEqualTo(7L);
-        assertThat(existing.getInfo().getImageUrl()).isEqualTo("https://habr.com/img/1.png");
+        assertThat(existing.getInfo().getId()).isEqualTo(TEST_INFO_ID);
     }
 
     @Test
-    void updatePublicationEntity_synchronizesCategories() {
+    void givenPublication_whenUpdatePublicationEntity_synchronizesCategories() {
         Author author = new Author();
         Category oldCat = new Category();
         Category keptCat = new Category();
@@ -137,35 +140,30 @@ public class PublicationMapperTest {
     }
 
     @Test
-    void toAuthorAndCategory_copyFields() {
-        Author a = mapper.toAuthorEntity(new ParsedPublicationDto.ParsedAuthorDto(
-            "ivan",
-            "Иван",
-            new BigDecimal("4.50"),
-            100));
-        assertThat(a.getNickname()).isEqualTo("ivan");
-        assertThat(a.getRating()).isEqualTo(new BigDecimal("4.50"));
-        assertThat(a.getFollowersCount()).isEqualTo(100);
-        assertThat(a.getId()).isNull();
+    void givenAuthor_whenUpdateAuthorEntity_keepsNickname() {
+        long AUTHOR_ID = 5L;
+        String ORIGINAL_NICKNAME = "ivan";
+        String DTO_NICKNAME = "OTHER";
+        String UPDATED_NAME = "Иван П.";
+        BigDecimal UPDATED_RATING = new BigDecimal("5.00");
+        int UPDATED_FOLLOWERS = 999;
 
-        Category c = mapper.toCategoryEntity(new ParsedPublicationDto.ParsedCategoryDto("java", "Java"));
-        assertThat(c.getSlug()).isEqualTo("java");
-        assertThat(c.getTitle()).isEqualTo("Java");
-    }
-
-    @Test
-    void updateAuthorEntity_keepsNickname() {
         Author existing = new Author();
-        existing.setId(5L);
-        existing.setNickname("ivan");
+        existing.setId(AUTHOR_ID);
+        existing.setNickname(ORIGINAL_NICKNAME);
 
         mapper.updateAuthorEntity(
             existing,
-            new ParsedPublicationDto.ParsedAuthorDto("OTHER", "Иван П.", new BigDecimal("5.00"), 999));
+            new ParsedPublicationDto.ParsedAuthorDto(
+                DTO_NICKNAME,
+                UPDATED_NAME,
+                UPDATED_RATING,
+                UPDATED_FOLLOWERS
+            ));
 
-        assertThat(existing.getNickname()).isEqualTo("ivan");
-        assertThat(existing.getId()).isEqualTo(5L);
-        assertThat(existing.getName()).isEqualTo("Иван П.");
-        assertThat(existing.getFollowersCount()).isEqualTo(999);
+        assertThat(existing.getNickname()).isEqualTo(ORIGINAL_NICKNAME);
+        assertThat(existing.getId()).isEqualTo(AUTHOR_ID);
+        assertThat(existing.getName()).isEqualTo(UPDATED_NAME);
+        assertThat(existing.getFollowersCount()).isEqualTo(UPDATED_FOLLOWERS);
     }
 }

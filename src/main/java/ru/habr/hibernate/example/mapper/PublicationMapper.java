@@ -27,13 +27,22 @@ public class PublicationMapper {
         return category;
     }
 
-    public Publication toPublicationEntity(ParsedPublicationDto dto, Author author, Set<Category> categories) {
+    public Publication toPublicationEntity(
+        ParsedPublicationDto dto,
+        Author author,
+        Set<Category> categories
+    ) {
         Publication publication = new Publication();
+        publication.setTitle(dto.title());
+        publication.setViewsCount(dto.viewsCount());
+        publication.setReadingTime(dto.readingTime());
+
         Info info = new Info();
         info.setFullTextUrl(dto.fullTextUrl());
         publication.setInfo(info);//1:1
         author.addPublication(publication);//1:N
         categories.forEach(publication::addCategory);//M:N
+
         return publication;
     }
 

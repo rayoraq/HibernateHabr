@@ -80,12 +80,10 @@ public class HabrSyncServiceTest {
     private HabrSyncService syncService;
 
     @BeforeEach
-    void setUp(){
-        // Настройка цепочки получения сессии и транзакции Hibernate
+    void setUp() {
         lenient().when(sessionFactory.getCurrentSession()).thenReturn(session);
         lenient().when(session.beginTransaction()).thenReturn(transaction);
 
-        // Передача моков в конструктор сервиса
         syncService = new HabrSyncService(
             sessionFactory,
             authorRepository,
@@ -113,8 +111,9 @@ public class HabrSyncServiceTest {
                 AUTHOR_RATING,
                 AUTHOR_FOLLOWERS
             ),
-            List.of(new ParsedPublicationDto.ParsedCategoryDto(
-                CATEGORY_JAVA_SLUG,
+            List.of(
+                new ParsedPublicationDto.ParsedCategoryDto(
+                    CATEGORY_JAVA_SLUG,
                     CATEGORY_JAVA_TITLE
                 ),
                 new ParsedPublicationDto.ParsedCategoryDto(

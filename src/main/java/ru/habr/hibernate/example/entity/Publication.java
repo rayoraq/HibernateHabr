@@ -69,25 +69,25 @@ public class Publication {
         }
     }
 
-    public void addCategories(Category category){
+    public void addCategory(Category category) {
         this.categories.add(category);
         category.getPublications().add(this);
     }
 
-    public void removeCategory(Category category){
+    public void removeCategory(Category category) {
         this.categories.remove(category);
         category.getPublications().remove(this);
     }
 
     @Override
-    public boolean equals(Object object){
+    public boolean equals(Object object) {
         if (this == object) return true;
         if (!(object instanceof Publication that)) return false;
-        return id!=null && id.equals(that.getId());
+        return id != null && id.equals(that.getId());
     }
 
     @Override
-    public int hashCode(){
+    public int hashCode() {
         return Publication.class.hashCode();
     }
 }

@@ -141,7 +141,7 @@ class HabrPageParserTest {
             .toList();
 
         assertThat(dtos)
-            .as("Ни одной статьи не распарсилось — проверьте селекторы в HabrSelectors")
+            .as("Ни одной статьи не распарсилось")
             .isNotEmpty();
 
         assertThat(dtos).allSatisfy(dto -> assertSoftly(softly -> {

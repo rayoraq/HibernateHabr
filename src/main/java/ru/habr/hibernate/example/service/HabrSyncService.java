@@ -22,7 +22,6 @@ public class HabrSyncService {
     private final CategorySynchronizer categorySync;
     private final PublicationSynchronizer publicationSync;
 
-
     public HabrSyncService(
         SessionFactory sessionFactory,
         AuthorRepository authorRepository,
@@ -62,5 +61,4 @@ public class HabrSyncService {
             );
         }
     }
-
 }

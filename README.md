@@ -10,7 +10,7 @@ JDK 25, Maven, Hibernate 7.4.15, H2 2.5.252, Jsoup, Logback, JUnit 5, Mockito, J
 
 ## Запуск
 
-- Демо с заглушкой: `mvn compile exec:java` или Run `Main` (парсер mock, H2-консоль :8082, логи в `logs/`)
+- Демо с заглушкой: `mvn compile exec:java` или Run `Main`
 - Реальный парсер: `-Dparser=jsoup`
 - Тесты и покрытие: `mvn clean verify` с `target/site/jacoco/index.html`
 
@@ -21,27 +21,22 @@ Hibernate -> БД
 
 ## Структура проекта
 
-## Тесты (пирамида)
+## Тесты
 
-| Уровень     | Пакет           | Что проверяет            | Подробности                                                  |
-|-------------|-----------------|--------------------------|--------------------------------------------------------------|
-| Unit        | mapper, service | маппер и сервис без БД   | [mapper](src/test/java/.../mapper/README.md), [service](...) |
-| Integration | integration     | H2 + Hibernate           | [integration](...)                                           |
-| Parser      | parser          | разбор сохранённых HTML  | [parser](...)                                                |
-| Scheduler   | scheduler       | периодичность, живучесть | [scheduler](...)                                             |
+| Уровень     | Пакет           | Что проверяет            | 
+|-------------|-----------------|--------------------------|
+| Unit        | mapper, service | маппер и сервис без БД   | 
+| Integration | integration     | H2 + Hibernate           |
+| Parser      | parser          | разбор сохранённых HTML  |                                                                                                                  |
+| Scheduler   | scheduler       | периодичность, живучесть |                                                                                                                        |
 
-## Покрытие (JaCoCo, дата прогона)
+## Покрытие
 
 | Пакет     | Строки  | Ветки   |
 |-----------|---------|---------|
-| ...       | ..%     | ..%     |
-| **Итого** | **..%** | **..%** |
+| ...       | ..%     | ..%     | (лень писать)
+| **Итого** | **88%** | **74%** |
 
 ## Логи
 
-`logs/normal.log` (INFO), `logs/error.log` (WARN/ERROR); образцы в `docs/logs-sample/`.
-
-## Известные ограничения
-
-Рейтинг автора numeric(3,2); селекторы Habr могут устареть; расхождения методичек (ArticleMapper = PublicationMapper,
-getCurrentSession вместо openSession).
+Записываются в `logs/normal.log`, `logs/error.log`

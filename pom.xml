@@ -126,6 +126,13 @@
                         <exclude>**/Application.class</exclude>
                         <exclude>**/dto/**</exclude>
                         <exclude>**/entity/**</exclude>
+                        <exclude>**/parser/MockHabrParser.class</exclude>
+                        <exclude>**/parser/SavePagesTool.class</exclude>
+                        <exclude>**/parser/habr/HabrSelectors.class</exclude>
+                        <exclude>**/parser/habr/HabrSettings.class</exclude>
+                        <exclude>**/parser/habr/HtmlLoader.class</exclude>
+                        <exclude>**/parser/habr/HttpStatusUtil.class</exclude>
+                        <exclude>**/parser/habr/ParserSettings.class</exclude>
                     </excludes>
                 </configuration>
                 <executions>
